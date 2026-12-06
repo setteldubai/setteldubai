@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Account Readiness Checker for Non-Resident Founders — Settle Dubai Tools</title>
+<meta name="description" content="A short in-browser checklist: licence, documents, source of funds and travel plans — see what to prepare before approaching a UAE bank. No email gate, data stays in your browser.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span><strong>Independent</strong></span><span>Reader-supported</span>
+  <span><a href="../how-we-make-money.html">How we make money →</a></span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">Settle<span>Dubai</span></a>
+  <nav class="main">
+    <a href="../reviews/virtuzone-review.html">Reviews</a>
+    <a href="../index.html#compare">Compare</a>
+    <a href="../guides/open-business-bank-account-dubai-non-resident.html">Bank Accounts</a>
+    <a href="../index.html#guides">Guides</a>
+    <a href="cost-estimator.html">Tools</a>
+    <a href="../about.html">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap"><article>
+  <p class="small"><a href="../index.html">Home</a> › Tools › Bank readiness checker</p>
+  <h1>Bank account readiness checker</h1>
+  <p>Before you approach a UAE bank as a non-resident founder, work through this checklist. It covers the preparation points that come up in almost every application. <strong>It runs entirely in your browser: there is no email gate, no account, and your answers are not sent or stored anywhere.</strong></p>
+
+  <form id="checker" onsubmit="return false;">
+    <fieldset><legend>Your company</legend>
+      <label><input type="checkbox" class="chk" data-gap="Form the company first — banks assess the licence and activity, so the company needs to exist before you apply."> My company is formed and I hold the trade licence</label>
+      <label><input type="checkbox" class="chk" data-gap="Align your licence activity with what you will actually sell — mismatches are a common reason for refusals."> My licensed activity matches the business I will actually run</label>
+      <label><input type="checkbox" class="chk" data-gap="Prepare a one-page plan: activity, expected turnover, main clients/suppliers and the countries you will transact with."> I can describe my expected turnover, clients, suppliers and transaction countries</label>
+    </fieldset>
+
+    <fieldset><legend>Documents</legend>
+      <label><input type="checkbox" class="chk" data-gap="Gather passports for every shareholder and signatory before applying."> Passports for all shareholders and signatories are ready</label>
+      <label><input type="checkbox" class="chk" data-gap="Prepare proof of address for each shareholder (a recent utility bill or bank statement is the usual form)."> Proof of address for each shareholder is ready</label>
+      <label><input type="checkbox" class="chk" data-gap="Write a short CV or business profile for each owner explaining relevant experience."> Owner CVs / business profiles are written</label>
+      <label><input type="checkbox" class="chk" data-gap="Assemble source-of-funds evidence — how the business is financed and where the money comes from."> Source-of-funds evidence is assembled</label>
+    </fieldset>
+
+    <fieldset><legend>Presence &amp; plans</legend>
+      <label><input type="checkbox" class="chk" data-gap="Budget for at least one trip to Dubai unless your chosen bank route is confirmed fully remote — many routes include an in-person signing."> I can travel to Dubai at least once to sign in person if required</label>
+      <label><input type="checkbox" class="chk" data-gap="Decide your route — digital-first, mainstream or relationship-led — before applying; see the guide's decision table."> I know which banking route I am aiming for (digital-first vs mainstream vs relationship-led)</label>
+    </fieldset>
+  </form>
+
+  <div class="result-box" aria-live="polite">
+    <p class="total-line" id="r-summary">Tick the items you already have covered.</p>
+    <div id="r-gaps"></div>
+  </div>
+
+  <p>For the reasoning behind each item, read the full guide: <a href="../guides/open-business-bank-account-dubai-non-resident.html">Open a business bank account in Dubai as a non-resident</a>.</p>
+  <p class="small">This checker is a preparation aid, not a bank's decision tool. Banks set their own criteria and make their own decisions. Settle Dubai is not a bank or adviser; this is general information, not advice.</p>
+</article></div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h4>Reviews</h4><ul><li><a href="../reviews/virtuzone-review.html">Virtuzone review</a></li><li><a href="../index.html#compare">Compare companies</a></li></ul></div>
+    <div><h4>Guides</h4><ul><li><a href="../guides/open-business-bank-account-dubai-non-resident.html">Bank account for non-residents</a></li><li><a href="../index.html#guides">Guides by problem</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="cost-estimator.html">Cost estimator</a></li><li><a href="bank-readiness-checker.html">Bank readiness checker</a></li></ul></div>
+    <div><h4>About &amp; Trust</h4><ul>
+      <li><a href="../about.html">About</a></li><li><a href="../how-we-make-money.html">How we make money</a></li>
+      <li><a href="../editorial-standards.html">Editorial standards</a></li><li><a href="../methodology.html">Methodology</a></li>
+      <li><a href="../affiliate-disclosure.html">Affiliate disclosure</a></li><li><a href="../disclaimer.html">Disclaimer</a></li>
+    </ul></div>
+  </div>
+  <div class="fineprint"><p>Settle Dubai is an independent editorial site — not a company formation agent, law firm, bank or tax adviser.</p><p>© Settle Dubai.</p></div>
+</div></footer>
+
+<script>
+(function(){
+  var boxes=Array.prototype.slice.call(document.querySelectorAll(".chk"));
+  var summary=document.getElementById("r-summary");
+  var gaps=document.getElementById("r-gaps");
+  function run(){
+    var done=boxes.filter(function(b){return b.checked;});
+    var missing=boxes.filter(function(b){return !b.checked;});
+    if(done.length===0){summary.textContent="Tick the items you already have covered.";gaps.innerHTML="";return;}
+    if(missing.length===0){
+      summary.textContent="You have every preparation point covered ("+done.length+"/"+boxes.length+"). You are ready to approach a bank — confirm its current criteria on its own site first.";
+      gaps.innerHTML="";return;
+    }
+    summary.textContent="Covered: "+done.length+"/"+boxes.length+". Still to prepare:";
+    var ul=document.createElement("ul");
+    missing.forEach(function(b){var li=document.createElement("li");li.textContent=b.getAttribute("data-gap");ul.appendChild(li);});
+    gaps.innerHTML="";gaps.appendChild(ul);
+  }
+  boxes.forEach(function(b){b.addEventListener("change",run);});
+  run();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai Company Setup Cost Estimator — Settle Dubai Tools</title>
+<meta name="description" content="Total the real cost of a Dubai setup quote: enter government fees, service fees and visa costs from quotes you received. Nothing pre-filled, nothing sent anywhere.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span><strong>Independent</strong></span><span>Reader-supported</span>
+  <span><a href="../how-we-make-money.html">How we make money →</a></span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="../index.html">Settle<span>Dubai</span></a>
+  <nav class="main">
+    <a href="../reviews/virtuzone-review.html">Reviews</a>
+    <a href="../index.html#compare">Compare</a>
+    <a href="../guides/open-business-bank-account-dubai-non-resident.html">Bank Accounts</a>
+    <a href="../index.html#guides">Guides</a>
+    <a href="cost-estimator.html">Tools</a>
+    <a href="../about.html">About</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap"><article>
+  <p class="small"><a href="../index.html">Home</a> › Tools › Cost estimator</p>
+  <h1>Dubai setup cost estimator</h1>
+  <p>Formation quotes are hard to compare because providers bundle costs differently. This tool puts any quote on one basis: <strong>you</strong> enter the figures from quotes you have actually received, and it totals them. Nothing is pre-filled — we don't publish prices we can't source and date — and nothing you type is sent anywhere; the calculation runs in your browser.</p>
+  <p class="small">Enter amounts in AED (or any single currency — just use the same one throughout).</p>
+
+  <form id="estimator" onsubmit="return false;">
+    <fieldset><legend>Government / authority fees</legend>
+      <label for="f-licence">Trade licence fee</label>
+      <input type="number" id="f-licence" min="0" step="any" value="0">
+      <label for="f-registration">Registration / establishment fees</label>
+      <input type="number" id="f-registration" min="0" step="any" value="0">
+      <label for="f-govother">Other government fees</label>
+      <input type="number" id="f-govother" min="0" step="any" value="0">
+    </fieldset>
+
+    <fieldset><legend>Provider service fees</legend>
+      <label for="f-service">Formation service fee</label>
+      <input type="number" id="f-service" min="0" step="any" value="0">
+      <label for="f-office">Office / flexi-desk / address fee (if charged)</label>
+      <input type="number" id="f-office" min="0" step="any" value="0">
+      <label for="f-extras">Other extras (bank help, PRO, document services…)</label>
+      <input type="number" id="f-extras" min="0" step="any" value="0">
+    </fieldset>
+
+    <fieldset><legend>Visas</legend>
+      <label for="f-visacount">Number of residence visas</label>
+      <input type="number" id="f-visacount" min="0" step="1" value="0">
+      <label for="f-visacost">All-in cost per visa (government + service)</label>
+      <input type="number" id="f-visacost" min="0" step="any" value="0">
+    </fieldset>
+
+    <fieldset><legend>Year 2</legend>
+      <label for="f-renewal">Year-2 renewal total (licence + provider, if quoted)</label>
+      <input type="number" id="f-renewal" min="0" step="any" value="0">
+      <p class="small">If a quote doesn't state the renewal figure, leave it at 0 — and ask for it in writing. A missing renewal price is itself useful information.</p>
+    </fieldset>
+  </form>
+
+  <div class="result-box" aria-live="polite">
+    <p>Government / authority fees subtotal: <strong id="r-gov">0</strong></p>
+    <p>Provider service fees subtotal: <strong id="r-service">0</strong></p>
+    <p>Visas subtotal: <strong id="r-visa">0</strong></p>
+    <p class="total-line">Year-1 total: <span id="r-total">0</span></p>
+    <p>Two-year view (year 1 + one renewal): <strong id="r-twoyear">0</strong></p>
+  </div>
+
+  <h2>How to use this well</h2>
+  <ul>
+    <li>Run the same quote structure for every provider, so the totals are comparable.</li>
+    <li>If a provider gives one bundled number, ask them to split it into the boxes above before you compare.</li>
+    <li>Compare the two-year view, not just year 1 — renewal pricing is where quotes diverge most.</li>
+  </ul>
+  <p class="small">This tool stores nothing and sends nothing. Settle Dubai is not a formation agent or tax adviser; this is general information, not advice.</p>
+</article></div></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h4>Reviews</h4><ul><li><a href="../reviews/virtuzone-review.html">Virtuzone review</a></li><li><a href="../index.html#compare">Compare companies</a></li></ul></div>
+    <div><h4>Guides</h4><ul><li><a href="../guides/open-business-bank-account-dubai-non-resident.html">Bank account for non-residents</a></li><li><a href="../index.html#guides">Guides by problem</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="cost-estimator.html">Cost estimator</a></li><li><a href="bank-readiness-checker.html">Bank readiness checker</a></li></ul></div>
+    <div><h4>About &amp; Trust</h4><ul>
+      <li><a href="../about.html">About</a></li><li><a href="../how-we-make-money.html">How we make money</a></li>
+      <li><a href="../editorial-standards.html">Editorial standards</a></li><li><a href="../methodology.html">Methodology</a></li>
+      <li><a href="../affiliate-disclosure.html">Affiliate disclosure</a></li><li><a href="../disclaimer.html">Disclaimer</a></li>
+    </ul></div>
+  </div>
+  <div class="fineprint"><p>Settle Dubai is an independent editorial site — not a company formation agent, law firm, bank or tax adviser.</p><p>© Settle Dubai.</p></div>
+</div></footer>
+
+<script>
+(function(){
+  var ids=["f-licence","f-registration","f-govother","f-service","f-office","f-extras","f-visacount","f-visacost","f-renewal"];
+  function val(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)||v<0?0:v;}
+  function fmt(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+  function calc(){
+    var gov=val("f-licence")+val("f-registration")+val("f-govother");
+    var svc=val("f-service")+val("f-office")+val("f-extras");
+    var visa=val("f-visacount")*val("f-visacost");
+    var total=gov+svc+visa;
+    document.getElementById("r-gov").textContent=fmt(gov);
+    document.getElementById("r-service").textContent=fmt(svc);
+    document.getElementById("r-visa").textContent=fmt(visa);
+    document.getElementById("r-total").textContent=fmt(total);
+    document.getElementById("r-twoyear").textContent=fmt(total+val("f-renewal"));
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
