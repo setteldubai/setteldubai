@@ -78,6 +78,15 @@ fieldset label{font-weight:500;display:flex;gap:.5em;align-items:flex-start}
 .result-box{background:var(--accent-soft);border-radius:var(--radius);padding:1.2em 1.4em;margin:1.4em 0;font-size:1.05rem}
 .total-line{font-size:1.35rem;font-weight:800}
 
+/* Photos & data graphics */
+figure.photo{margin:0 0 1.6em}
+figure.photo img{width:100%;height:auto;display:block;border-radius:var(--radius)}
+figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:.5em}
+.hero figure.photo{margin:1.8em 0 0}
+figure.chart{margin:1.4em 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2em 1.4em}
+figure.chart svg{width:100%;height:auto;display:block;font-family:inherit}
+figure.chart figcaption{font-size:.88rem;color:var(--muted);margin-top:.8em}
+
 /* Footer */
 footer.site{background:var(--ink);color:#e9e7de;margin-top:4em;padding:2.6em 0 2em}
 footer.site a{color:#e9e7de}
